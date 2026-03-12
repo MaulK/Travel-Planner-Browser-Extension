@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner Dashboard - SEA Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    <path d="M15 7a2 2 0 0 1 2 2" />
+                    <path d="M15 3a6 6 0 0 1 6 6" />
+                </svg>
+                <h1 class="logo-text">Travel Planner</h1>
+            </div>
+            <span class="sea-badge">SEA Edition</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-view="overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span>Overview</span>
+            </button>
+            <button class="nav-item" data-view="trips">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>My Trips</span>
+            </button>
+            <button class="nav-item" data-view="itinerary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                <span>Itinerary</span>
+            </button>
+            <button class="nav-item" data-view="compare">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <span>Compare Prices</span>
+            </button>
+            <button class="nav-item" data-view="alerts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span>Alerts</span>
+                <span class="nav-badge" id="alerts-badge">0</span>
+            </button>
+            <button class="nav-item" data-view="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="quick-add">
+                <button id="quick-add-btn" class="quick-add-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="16" />
+                        <line x1="8" y1="12" x2="16" y2="12" />
+                    </svg>
+                    <span>Add Trip</span>
+                </button>
+            </div>
+            <div class="sidebar-links">
+                <a href="#" id="export-btn" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>Export</span>
+                </a>
+                <a href="#" id="import-btn" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span>Import</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1 class="page-title" id="page-title">Overview</h1>
+                <p class="page-subtitle" id="page-subtitle">Your travel planning dashboard</p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search trips, destinations...">
+                </div>
+                <div class="currency-selector">
+                    <select id="currency-select">
+                        <option value="USD">USD ($)</option>
+                        <option value="IDR">IDR (Rp)</option>
+                        <option value="MYR">MYR (RM)</option>
+                        <option value="THB">THB (฿)</option>
+                        <option value="SGD">SGD (S$)</option>
+                        <option value="VND">VND (₫)</option>
+                        <option value="PHP">PHP (₱)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Views -->
+        <div class="content-views">
+            <!-- Overview View -->
+            <section id="view-overview" class="view active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-value" id="stat-trips">0</p>
+                            <p class="stat-label">Total Trips</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-value" id="stat-saved">$0</p>
+                            <p class="stat-label">Total Saved</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-value" id="stat-alerts">0</p>
+                            <p class="stat-label">Active Alerts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-value" id="stat-destinations">0</p>
+                            <p class="stat-label">Destinations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar -->
+                <div class="calendar-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Travel Calendar</h2>
+                        <div class="calendar-nav">
+                            <button id="cal-prev" class="cal-nav-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 18 9 12 15 6" />
+                                </svg>
+                            </button>
+                            <span id="cal-month-year" class="cal-month-year">January 2024</span>
+                            <button id="cal-next" class="cal-nav-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="calendar" id="calendar">
+                        <div class="calendar-header">
+                            <div class="cal-day-name">Sun</div>
+                            <div class="cal-day-name">Mon</div>
+                            <div class="cal-day-name">Tue</div>
+                            <div class="cal-day-name">Wed</div>
+                            <div class="cal-day-name">Thu</div>
+                            <div class="cal-day-name">Fri</div>
+                            <div class="cal-day-name">Sat</div>
+                        </div>
+                        <div class="calendar-body" id="calendar-body">
+                            <!-- Calendar days will be generated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Trips -->
+                <div class="upcoming-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Upcoming Trips</h2>
+                        <button id="view-all-trips" class="view-all-btn">View All</button>
+                    </div>
+                    <div class="trips-grid" id="upcoming-trips">
+                        <div class="empty-state">
+                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg>
+                            <p>No upcoming trips</p>
+                            <p class="empty-hint">Save your first travel deal to get started</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trips View -->
+            <section id="view-trips" class="view">
+                <div class="trips-header">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All Trips</button>
+                        <button class="filter-tab" data-filter="upcoming">Upcoming</button>
+                        <button class="filter-tab" data-filter="past">Past</button>
+                        <button class="filter-tab" data-filter="saved">Saved Deals</button>
+                    </div>
+                    <div class="sort-options">
+                        <select id="sort-select">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="name-asc">Name: A to Z</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="trips-list" id="trips-list">
+                    <!-- Trips will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- Itinerary View -->
+            <section id="view-itinerary" class="view">
+                <div class="itinerary-header">
+                    <select id="itinerary-trip-select" class="trip-select">
+                        <option value="">Select a trip...</option>
+                    </select>
+                    <button id="add-itinerary-item" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Add Item
+                    </button>
+                </div>
+                <div class="itinerary-content" id="itinerary-content">
+                    <div class="empty-state">
+                        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                        <p>No itinerary selected</p>
+                        <p class="empty-hint">Select a trip to view or edit its itinerary</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compare View -->
+            <section id="view-compare" class="view">
+                <div class="compare-header">
+                    <h2 class="section-title">Price Comparison</h2>
+                    <p class="section-description">Compare prices across multiple booking sites</p>
+                </div>
+                <div class="compare-search">
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label>Destination</label>
+                            <input type="text" id="compare-destination" placeholder="e.g., Bali, Bangkok, Singapore">
+                        </div>
+                        <div class="form-group">
+                            <label>Departure Date</label>
+                            <input type="date" id="compare-departure">
+                        </div>
+                        <div class="form-group">
+                            <label>Return Date</label>
+                            <input type="date" id="compare-return">
+                        </div>
+                        <button id="compare-search-btn" class="btn-primary">Compare Prices</button>
+                    </div>
+                </div>
+                <div class="compare-results" id="compare-results">
+                    <div class="empty-state">
+                        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                        <p>Enter your travel details to compare prices</p>
+                        <p class="empty-hint">We'll search across multiple booking sites</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts View -->
+            <section id="view-alerts" class="view">
+                <div class="alerts-header">
+                    <h2 class="section-title">Price Alerts</h2>
+                    <button id="create-alert-btn" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Create Alert
+                    </button>
+                </div>
+                <div class="alerts-list" id="alerts-list">
+                    <div class="empty-state">
+                        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <p>No price alerts set</p>
+                        <p class="empty-hint">Create alerts to get notified of price drops</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="view-settings" class="view">
+                <div class="settings-content">
+                    <div class="settings-section">
+                        <h2 class="section-title">General Settings</h2>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <label>Currency</label>
+                                <select id="settings-currency">
+                                    <option value="USD">USD ($)</option>
+                                    <option value="IDR">IDR (Rp)</option>
+                                    <option value="MYR">MYR (RM)</option>
+                                    <option value="THB">THB (฿)</option>
+                                    <option value="SGD">SGD (S$)</option>
+                                    <option value="VND">VND (₫)</option>
+                                    <option value="PHP">PHP (₱)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Language</label>
+                                <select id="settings-language">
+                                    <option value="en">English</option>
+                                    <option value="id">Bahasa Indonesia</option>
+                                    <option value="ms">Bahasa Melayu</option>
+                                    <option value="th">ไทย (Thai)</option>
+                                    <option value="vi">Tiếng Việt</option>
+                                    <option value="tl">Filipino</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Default Region</label>
+                                <select id="settings-region">
+                                    <option value="ID">Indonesia</option>
+                                    <option value="MY">Malaysia</option>
+                                    <option value="TH">Thailand</option>
+                                    <option value="SG">Singapore</option>
+                                    <option value="VN">Vietnam</option>
+                                    <option value="PH">Philippines</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2 class="section-title">Notifications</h2>
+                        <div class="settings-group">
+                            <div class="setting-item toggle">
+                                <div class="toggle-info">
+                                    <label>Enable Notifications</label>
+                                    <p class="toggle-desc">Get notified about price drops and deals</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="settings-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item toggle">
+                                <div class="toggle-info">
+                                    <label>Auto Track Prices</label>
+                                    <p class="toggle-desc">Automatically track prices for saved trips</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="settings-autotrack" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>Price Drop Threshold (%)</label>
+                                <input type="number" id="settings-threshold" value="10" min="1" max="50">
+                            </div>
+                            <div class="setting-item">
+                                <label>Check Interval (hours)</label>
+                                <input type="number" id="settings-interval" value="6" min="1" max="24">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2 class="section-title">Data Management</h2>
+                        <div class="settings-group">
+                            <button id="export-data" class="btn-secondary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                                Export All Data
+                            </button>
+                            <button id="import-data" class="btn-secondary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" y1="3" x2="12" y2="15" />
+                                </svg>
+                                Import Data
+                            </button>
+                            <button id="clear-data" class="btn-danger">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                                Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Trip Detail Modal -->
+    <div id="trip-modal" class="modal hidden">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-trip-title">Trip Details</h2>
+                <button class="modal-close" id="modal-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Trip details will be populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button id="modal-edit" class="btn-secondary">Edit</button>
+                <button id="modal-delete" class="btn-danger">Delete</button>
+                <button id="modal-close-btn" class="btn-primary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Trip Modal -->
+    <div id="add-trip-modal" class="modal hidden">
+        <div class="modal-overlay" id="add-modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Trip</h2>
+                <button class="modal-close" id="add-modal-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="add-trip-form">
+                    <div class="form-group">
+                        <label for="trip-title">Trip Title</label>
+                        <input type="text" id="trip-title" required placeholder="e.g., Bali Vacation 2024">
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-destination">Destination</label>
+                        <input type="text" id="trip-destination" required placeholder="e.g., Bali, Indonesia">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="trip-departure">Departure Date</label>
+                            <input type="date" id="trip-departure" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="trip-return">Return Date</label>
+                            <input type="date" id="trip-return" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-budget">Budget</label>
+                        <input type="number" id="trip-budget" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-notes">Notes</label>
+                        <textarea id="trip-notes" rows="3" placeholder="Add any notes about this trip..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="add-trip-cancel" class="btn-secondary">Cancel</button>
+                <button id="add-trip-save" class="btn-primary">Save Trip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+{
+    "manifest_version": 3,
+    "name": "Travel Planner - SEA Edition",
+    "version": "1.0.0",
+    "description": "Automatically extract flight prices, hotel deals, and itinerary information from travel websites. Special focus on Southeast Asian destinations including Indonesia, Malaysia, and Thailand.",
+    "author": "Travel Planner Team",
+    "homepage_url": "https://github.com/travelplanner/sea-edition",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "tabs",
+        "notifications",
+        "scripting",
+        "alarms"
+    ],
+    "host_permissions": [
+        "https://*.traveloka.com/*",
+        "https://*.airasia.com/*",
+        "https://*.booking.com/*",
+        "https://*.agoda.com/*",
+        "https://*.trip.com/*",
+        "https://*.skyscanner.com/*",
+        "https://*.skyscanner.net/*",
+        "https://*.kayak.com/*",
+        "https://*.tiket.com/*",
+        "https://*.wego.com/*",
+        "https://*.makemytrip.com/*",
+        "https://*.expedia.com/*",
+        "https://*.garuda-indonesia.com/*",
+        "https://*.thaiairways.com/*",
+        "https://*.singaporeair.com/*",
+        "https://*.malaysiaairlines.com/*",
+        "https://*.vietnamairlines.com/*",
+        "https://*.pegipegi.com/*",
+        "https://*.hotel.com/*",
+        "https://*.airbnb.com/*",
+        "https://*.nusatrip.com/*",
+        "https://*.traveloka.co.id/*",
+        "https://*.traveloka.co.th/*",
+        "https://*.traveloka.com.my/*",
+        "https://*.traveloka.vn/*",
+        "https://*.traveloka.com.ph/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        },
+        "default_title": "Travel Planner - Save & Compare Deals"
+    },
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://*.traveloka.com/*",
+                "https://*.airasia.com/*",
+                "https://*.booking.com/*",
+                "https://*.agoda.com/*",
+                "https://*.trip.com/*",
+                "https://*.skyscanner.com/*",
+                "https://*.skyscanner.net/*",
+                "https://*.kayak.com/*",
+                "https://*.tiket.com/*",
+                "https://*.wego.com/*",
+                "https://*.makemytrip.com/*",
+                "https://*.expedia.com/*",
+                "https://*.garuda-indonesia.com/*",
+                "https://*.thaiairways.com/*",
+                "https://*.singaporeair.com/*",
+                "https://*.malaysiaairlines.com/*",
+                "https://*.vietnamairlines.com/*",
+                "https://*.pegipegi.com/*",
+                "https://*.hotel.com/*",
+                "https://*.airbnb.com/*",
+                "https://*.nusatrip.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "icons/*",
+                "data/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
+    "options_page": "dashboard.html",
+    "commands": {
+        "save-current-page": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+S",
+                "mac": "Command+Shift+S"
+            },
+            "description": "Save current travel page"
+        },
+        "open-dashboard": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+D",
+                "mac": "Command+Shift+D"
+            },
+            "description": "Open Travel Planner Dashboard"
+        }
+    }
+}

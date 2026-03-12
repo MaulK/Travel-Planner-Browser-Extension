@@ -1,0 +1,733 @@
+{
+    "version": "1.0.0",
+    "lastUpdated": "2024-01-15",
+    "sites": [
+        {
+            "id": "traveloka",
+            "name": "Traveloka",
+            "type": "multi",
+            "regions": [
+                "ID",
+                "MY",
+                "TH",
+                "VN",
+                "PH",
+                "SG"
+            ],
+            "domains": [
+                "traveloka.com",
+                "traveloka.co.id",
+                "traveloka.co.th",
+                "traveloka.com.my",
+                "traveloka.vn",
+                "traveloka.com.ph"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "packages",
+                "activities"
+            ],
+            "currencies": [
+                "IDR",
+                "MYR",
+                "THB",
+                "VND",
+                "PHP",
+                "SGD",
+                "USD"
+            ],
+            "logo": "https://cdn.traveloka.com/resource-etc/branding/traveloka-logo.png",
+            "description": "Leading travel platform in Southeast Asia with comprehensive booking options",
+            "popularity": 95,
+            "apiAvailable": true
+        },
+        {
+            "id": "airasia",
+            "name": "AirAsia Go",
+            "type": "multi",
+            "regions": [
+                "MY",
+                "ID",
+                "TH",
+                "VN",
+                "PH",
+                "SG"
+            ],
+            "domains": [
+                "airasia.com",
+                "airasiago.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels"
+            ],
+            "currencies": [
+                "MYR",
+                "IDR",
+                "THB",
+                "VND",
+                "PHP",
+                "SGD",
+                "USD"
+            ],
+            "logo": "https://www.airasia.com/content/dam/aa/website/aa-redesign/logo/airasia-logo-red.svg",
+            "description": "Low-cost carrier's travel platform with budget-friendly options",
+            "popularity": 85,
+            "apiAvailable": false
+        },
+        {
+            "id": "booking",
+            "name": "Booking.com",
+            "type": "hotel",
+            "regions": [
+                "global"
+            ],
+            "domains": [
+                "booking.com"
+            ],
+            "supportedFeatures": [
+                "hotels",
+                "vacation-rentals"
+            ],
+            "currencies": [
+                "USD",
+                "EUR",
+                "GBP",
+                "IDR",
+                "MYR",
+                "THB",
+                "SGD",
+                "VND",
+                "PHP"
+            ],
+            "logo": "https://cf.bstatic.com/static/img/logo/booking-logo.svg",
+            "description": "Global hotel booking platform with extensive SEA inventory",
+            "popularity": 98,
+            "apiAvailable": true
+        },
+        {
+            "id": "agoda",
+            "name": "Agoda",
+            "type": "hotel",
+            "regions": [
+                "global",
+                "SEA"
+            ],
+            "domains": [
+                "agoda.com"
+            ],
+            "supportedFeatures": [
+                "hotels",
+                "flights",
+                "activities"
+            ],
+            "currencies": [
+                "USD",
+                "THB",
+                "SGD",
+                "MYR",
+                "IDR",
+                "VND",
+                "PHP"
+            ],
+            "logo": "https://cdn6.agoda.net/images/agoda-logo.png",
+            "description": "Asian-focused travel platform with strong SEA presence",
+            "popularity": 92,
+            "apiAvailable": true
+        },
+        {
+            "id": "trip",
+            "name": "Trip.com",
+            "type": "multi",
+            "regions": [
+                "global",
+                "asia"
+            ],
+            "domains": [
+                "trip.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "trains",
+                "cars"
+            ],
+            "currencies": [
+                "USD",
+                "CNY",
+                "SGD",
+                "THB",
+                "MYR",
+                "IDR"
+            ],
+            "logo": "https://webassets.tdcdn.com/static/tdweb/images/logo-en.svg",
+            "description": "Formerly Ctrip, major Asian travel booking platform",
+            "popularity": 88,
+            "apiAvailable": true
+        },
+        {
+            "id": "skyscanner",
+            "name": "Skyscanner",
+            "type": "flight",
+            "regions": [
+                "global"
+            ],
+            "domains": [
+                "skyscanner.com",
+                "skyscanner.net"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "car-rental"
+            ],
+            "currencies": [
+                "USD",
+                "EUR",
+                "GBP",
+                "SGD",
+                "MYR",
+                "THB",
+                "IDR"
+            ],
+            "logo": "https://content.skyscnr.com/m/7b3f7f5d5e4d7d6a5e5d5e5d5e5d5e5d/original.png",
+            "description": "Global flight comparison engine with SEA coverage",
+            "popularity": 90,
+            "apiAvailable": true
+        },
+        {
+            "id": "kayak",
+            "name": "Kayak",
+            "type": "multi",
+            "regions": [
+                "global"
+            ],
+            "domains": [
+                "kayak.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "car-rental"
+            ],
+            "currencies": [
+                "USD",
+                "EUR",
+                "SGD",
+                "MYR",
+                "THB",
+                "IDR"
+            ],
+            "logo": "https://www.kayak.com/res/images/logos/kayak_logo.svg",
+            "description": "Travel search aggregator with comprehensive comparison tools",
+            "popularity": 87,
+            "apiAvailable": true
+        },
+        {
+            "id": "tiket",
+            "name": "Tiket.com",
+            "type": "multi",
+            "regions": [
+                "ID"
+            ],
+            "domains": [
+                "tiket.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "trains",
+                "events",
+                "car-rental"
+            ],
+            "currencies": [
+                "IDR"
+            ],
+            "logo": "https://cdn.tiket.com/static/img/logo/tiket-logo.png",
+            "description": "Indonesia's leading online travel agent",
+            "popularity": 80,
+            "apiAvailable": false
+        },
+        {
+            "id": "wego",
+            "name": "Wego",
+            "type": "multi",
+            "regions": [
+                "middle-east",
+                "asia",
+                "SEA"
+            ],
+            "domains": [
+                "wego.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels"
+            ],
+            "currencies": [
+                "USD",
+                "SGD",
+                "MYR",
+                "THB",
+                "IDR",
+                "AED",
+                "SAR"
+            ],
+            "logo": "https://www.wego.com/static/images/wego-logo.png",
+            "description": "Travel search engine popular in Middle East and Asia",
+            "popularity": 75,
+            "apiAvailable": false
+        },
+        {
+            "id": "makemytrip",
+            "name": "MakeMyTrip",
+            "type": "multi",
+            "regions": [
+                "IN",
+                "SEA"
+            ],
+            "domains": [
+                "makemytrip.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "trains",
+                "buses"
+            ],
+            "currencies": [
+                "INR",
+                "USD",
+                "SGD",
+                "MYR",
+                "THB"
+            ],
+            "logo": "https://imgak.mmtcdn.com/pwa_v3/pwa_hotel_assets/header/logo.png",
+            "description": "India's largest travel platform with SEA expansion",
+            "popularity": 78,
+            "apiAvailable": true
+        },
+        {
+            "id": "expedia",
+            "name": "Expedia",
+            "type": "multi",
+            "regions": [
+                "global",
+                "SEA"
+            ],
+            "domains": [
+                "expedia.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "cars",
+                "packages",
+                "activities"
+            ],
+            "currencies": [
+                "USD",
+                "SGD",
+                "MYR",
+                "THB",
+                "IDR"
+            ],
+            "logo": "https://a.travel-assets.com/globalcontrols-service/content/f28e0d2c6420e315145d1f5979859c6ef9af930c/images/EG_Wordmark_blue_RGB.svg",
+            "description": "Global travel giant with comprehensive SEA offerings",
+            "popularity": 93,
+            "apiAvailable": true
+        },
+        {
+            "id": "garuda",
+            "name": "Garuda Indonesia",
+            "type": "airline",
+            "regions": [
+                "ID",
+                "global"
+            ],
+            "domains": [
+                "garuda-indonesia.com"
+            ],
+            "supportedFeatures": [
+                "flights"
+            ],
+            "currencies": [
+                "IDR",
+                "USD"
+            ],
+            "logo": "https://www.garuda-indonesia.com/content/dam/garuda/brand/logo/garuda-indonesia-logo.svg",
+            "description": "Indonesia's national flag carrier",
+            "popularity": 70,
+            "apiAvailable": false
+        },
+        {
+            "id": "thai",
+            "name": "Thai Airways",
+            "type": "airline",
+            "regions": [
+                "TH",
+                "global"
+            ],
+            "domains": [
+                "thaiairways.com"
+            ],
+            "supportedFeatures": [
+                "flights"
+            ],
+            "currencies": [
+                "THB",
+                "USD"
+            ],
+            "logo": "https://www.thaiairways.com/static/common/images/logo-thai.svg",
+            "description": "Thailand's national flag carrier",
+            "popularity": 72,
+            "apiAvailable": false
+        },
+        {
+            "id": "singaporeair",
+            "name": "Singapore Airlines",
+            "type": "airline",
+            "regions": [
+                "SG",
+                "global"
+            ],
+            "domains": [
+                "singaporeair.com"
+            ],
+            "supportedFeatures": [
+                "flights"
+            ],
+            "currencies": [
+                "SGD",
+                "USD"
+            ],
+            "logo": "https://www.singaporeair.com/etc/designs/sia/clientlibs/images/sia-logo.svg",
+            "description": "Singapore's premium national carrier",
+            "popularity": 85,
+            "apiAvailable": false
+        },
+        {
+            "id": "malaysia",
+            "name": "Malaysia Airlines",
+            "type": "airline",
+            "regions": [
+                "MY",
+                "global"
+            ],
+            "domains": [
+                "malaysiaairlines.com"
+            ],
+            "supportedFeatures": [
+                "flights"
+            ],
+            "currencies": [
+                "MYR",
+                "USD"
+            ],
+            "logo": "https://www.malaysiaairlines.com/content/dam/mas/en/common/logo-mh.svg",
+            "description": "Malaysia's national flag carrier",
+            "popularity": 68,
+            "apiAvailable": false
+        },
+        {
+            "id": "vietnam",
+            "name": "Vietnam Airlines",
+            "type": "airline",
+            "regions": [
+                "VN",
+                "global"
+            ],
+            "domains": [
+                "vietnamairlines.com"
+            ],
+            "supportedFeatures": [
+                "flights"
+            ],
+            "currencies": [
+                "VND",
+                "USD"
+            ],
+            "logo": "https://www.vietnamairlines.com/Content/images/logo.png",
+            "description": "Vietnam's national flag carrier",
+            "popularity": 65,
+            "apiAvailable": false
+        },
+        {
+            "id": "pegipegi",
+            "name": "Pegipegi",
+            "type": "multi",
+            "regions": [
+                "ID"
+            ],
+            "domains": [
+                "pegipegi.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels",
+                "trains"
+            ],
+            "currencies": [
+                "IDR"
+            ],
+            "logo": "https://www.pegipegi.com/images/logo-pegipegi.png",
+            "description": "Indonesian OTA with competitive pricing",
+            "popularity": 60,
+            "apiAvailable": false
+        },
+        {
+            "id": "nusatrip",
+            "name": "Nusatrip",
+            "type": "multi",
+            "regions": [
+                "ID"
+            ],
+            "domains": [
+                "nusatrip.com"
+            ],
+            "supportedFeatures": [
+                "flights",
+                "hotels"
+            ],
+            "currencies": [
+                "IDR"
+            ],
+            "logo": "https://www.nusatrip.com/images/nusatrip-logo.png",
+            "description": "Indonesian travel agent focusing on international flights",
+            "popularity": 55,
+            "apiAvailable": false
+        },
+        {
+            "id": "airbnb",
+            "name": "Airbnb",
+            "type": "hotel",
+            "regions": [
+                "global",
+                "SEA"
+            ],
+            "domains": [
+                "airbnb.com"
+            ],
+            "supportedFeatures": [
+                "vacation-rentals",
+                "experiences"
+            ],
+            "currencies": [
+                "USD",
+                "SGD",
+                "MYR",
+                "THB",
+                "IDR",
+                "VND",
+                "PHP"
+            ],
+            "logo": "https://a0.muscache.com/airbnb/static/logos/logo-with-text-d6dcd383bb9a8c58c2fb545a74239d83.svg",
+            "description": "Global vacation rental platform with strong SEA presence",
+            "popularity": 96,
+            "apiAvailable": true
+        }
+    ],
+    "regions": {
+        "ID": {
+            "name": "Indonesia",
+            "currency": "IDR",
+            "language": "id",
+            "popularDestinations": [
+                "Bali",
+                "Jakarta",
+                "Yogyakarta",
+                "Lombok",
+                "Raja Ampat"
+            ],
+            "localSites": [
+                "traveloka",
+                "tiket",
+                "pegipegi",
+                "nusatrip"
+            ],
+            "airlines": [
+                "garuda",
+                "airasia",
+                "lionair",
+                "citilink"
+            ]
+        },
+        "MY": {
+            "name": "Malaysia",
+            "currency": "MYR",
+            "language": "ms",
+            "popularDestinations": [
+                "Kuala Lumpur",
+                "Penang",
+                "Langkawi",
+                "Sabah",
+                "Sarawak"
+            ],
+            "localSites": [
+                "traveloka",
+                "airasia"
+            ],
+            "airlines": [
+                "malaysia",
+                "airasia",
+                "batik-air"
+            ]
+        },
+        "TH": {
+            "name": "Thailand",
+            "currency": "THB",
+            "language": "th",
+            "popularDestinations": [
+                "Bangkok",
+                "Phuket",
+                "Chiang Mai",
+                "Pattaya",
+                "Krabi"
+            ],
+            "localSites": [
+                "traveloka",
+                "agoda"
+            ],
+            "airlines": [
+                "thai",
+                "airasia",
+                "bangkok-airways"
+            ]
+        },
+        "SG": {
+            "name": "Singapore",
+            "currency": "SGD",
+            "language": "en",
+            "popularDestinations": [
+                "Singapore",
+                "Sentosa",
+                "Marina Bay"
+            ],
+            "localSites": [
+                "traveloka",
+                "booking",
+                "agoda"
+            ],
+            "airlines": [
+                "singaporeair",
+                "scoot",
+                "airasia"
+            ]
+        },
+        "VN": {
+            "name": "Vietnam",
+            "currency": "VND",
+            "language": "vi",
+            "popularDestinations": [
+                "Hanoi",
+                "Ho Chi Minh City",
+                "Da Nang",
+                "Hoi An",
+                "Ha Long Bay"
+            ],
+            "localSites": [
+                "traveloka"
+            ],
+            "airlines": [
+                "vietnam",
+                "vietjet",
+                "bamboo-airways"
+            ]
+        },
+        "PH": {
+            "name": "Philippines",
+            "currency": "PHP",
+            "language": "tl",
+            "popularDestinations": [
+                "Manila",
+                "Cebu",
+                "Boracay",
+                "Palawan",
+                "Bohol"
+            ],
+            "localSites": [
+                "traveloka"
+            ],
+            "airlines": [
+                "philippine-airlines",
+                "cebupacific",
+                "airasia"
+            ]
+        }
+    },
+    "currencies": {
+        "IDR": {
+            "name": "Indonesian Rupiah",
+            "symbol": "Rp",
+            "rateToUSD": 0.000067,
+            "regions": [
+                "ID"
+            ]
+        },
+        "MYR": {
+            "name": "Malaysian Ringgit",
+            "symbol": "RM",
+            "rateToUSD": 0.22,
+            "regions": [
+                "MY"
+            ]
+        },
+        "THB": {
+            "name": "Thai Baht",
+            "symbol": "฿",
+            "rateToUSD": 0.028,
+            "regions": [
+                "TH"
+            ]
+        },
+        "SGD": {
+            "name": "Singapore Dollar",
+            "symbol": "S$",
+            "rateToUSD": 0.74,
+            "regions": [
+                "SG"
+            ]
+        },
+        "VND": {
+            "name": "Vietnamese Dong",
+            "symbol": "₫",
+            "rateToUSD": 0.00004,
+            "regions": [
+                "VN"
+            ]
+        },
+        "PHP": {
+            "name": "Philippine Peso",
+            "symbol": "₱",
+            "rateToUSD": 0.018,
+            "regions": [
+                "PH"
+            ]
+        },
+        "USD": {
+            "name": "US Dollar",
+            "symbol": "$",
+            "rateToUSD": 1,
+            "regions": [
+                "global"
+            ]
+        },
+        "EUR": {
+            "name": "Euro",
+            "symbol": "€",
+            "rateToUSD": 1.09,
+            "regions": [
+                "global"
+            ]
+        },
+        "GBP": {
+            "name": "British Pound",
+            "symbol": "£",
+            "rateToUSD": 1.27,
+            "regions": [
+                "global"
+            ]
+        }
+    }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner - Itinerary Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="itinerary-body">
+    <!-- Header -->
+    <header class="itinerary-header">
+        <div class="header-left">
+            <button id="back-to-dashboard" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+                <span>Back to Dashboard</span>
+            </button>
+            <div class="header-title-group">
+                <h1 class="page-title">Itinerary Builder</h1>
+                <p class="page-subtitle">Organize your travel plans with drag and drop</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button id="add-item-btn" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Add Item</span>
+            </button>
+            <button id="export-itinerary" class="btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Export PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="itinerary-main">
+        <!-- Sidebar - Trip Selection -->
+        <aside class="itinerary-sidebar">
+            <div class="sidebar-section">
+                <h2 class="section-title">Select Trip</h2>
+                <select id="trip-select" class="trip-select">
+                    <option value="">Choose a trip...</option>
+                </select>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="section-title">Quick Add</h2>
+                <div class="quick-add-buttons">
+                    <button class="quick-add-btn" data-type="flight">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13" />
+                            <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                        </svg>
+                        <span>Flight</span>
+                    </button>
+                    <button class="quick-add-btn" data-type="hotel">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 21h18M5 21V7l8-4 8 4v14M8 21v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        </svg>
+                        <span>Hotel</span>
+                    </button>
+                    <button class="quick-add-btn" data-type="activity">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                        <span>Activity</span>
+                    </button>
+                    <button class="quick-add-btn" data-type="transport">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13" />
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                            <circle cx="5.5" cy="18.5" r="2.5" />
+                            <circle cx="18.5" cy="18.5" r="2.5" />
+                        </svg>
+                        <span>Transport</span>
+                    </button>
+                    <button class="quick-add-btn" data-type="note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        <span>Note</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="section-title">Trip Summary</h2>
+                <div class="trip-summary" id="trip-summary">
+                    <div class="summary-empty">
+                        <p>Select a trip to view summary</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Itinerary Timeline -->
+        <section class="itinerary-content">
+            <div class="itinerary-dates" id="itinerary-dates">
+                <!-- Date tabs will be generated by JS -->
+            </div>
+
+            <div class="itinerary-timeline" id="itinerary-timeline">
+                <div class="empty-state">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                    <p>No itinerary items</p>
+                    <p class="empty-hint">Select a trip and add items to build your itinerary</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Item Modal -->
+    <div id="add-item-modal" class="modal hidden">
+        <div class="modal-overlay" id="add-item-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="add-item-title">Add Item</h2>
+                <button class="modal-close" id="add-item-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="add-item-form">
+                    <input type="hidden" id="item-type" value="activity">
+
+                    <div class="form-group">
+                        <label for="item-name">Name</label>
+                        <input type="text" id="item-name" required placeholder="e.g., Visit Ubud Rice Terraces">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-date">Date</label>
+                            <input type="date" id="item-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-time">Time</label>
+                            <input type="time" id="item-time">
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="item-location-group">
+                        <label for="item-location">Location</label>
+                        <input type="text" id="item-location" placeholder="e.g., Ubud, Bali">
+                    </div>
+
+                    <div class="form-group" id="item-price-group">
+                        <label for="item-price">Price</label>
+                        <input type="number" id="item-price" placeholder="0.00" step="0.01">
+                    </div>
+
+                    <div class="form-group" id="item-currency-group">
+                        <label for="item-currency">Currency</label>
+                        <select id="item-currency">
+                            <option value="USD">USD ($)</option>
+                            <option value="IDR">IDR (Rp)</option>
+                            <option value="MYR">MYR (RM)</option>
+                            <option value="THB">THB (฿)</option>
+                            <option value="SGD">SGD (S$)</option>
+                            <option value="VND">VND (₫)</option>
+                            <option value="PHP">PHP (₱)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="item-duration-group">
+                        <label for="item-duration">Duration</label>
+                        <input type="text" id="item-duration" placeholder="e.g., 2 hours, 1 day">
+                    </div>
+
+                    <div class="form-group" id="item-notes-group">
+                        <label for="item-notes">Notes</label>
+                        <textarea id="item-notes" rows="3" placeholder="Add any notes or details..."></textarea>
+                    </div>
+
+                    <!-- Flight specific fields -->
+                    <div class="form-group flight-field hidden" id="item-airline-group">
+                        <label for="item-airline">Airline</label>
+                        <input type="text" id="item-airline" placeholder="e.g., Garuda Indonesia">
+                    </div>
+
+                    <div class="form-row flight-field hidden" id="item-flight-route-group">
+                        <div class="form-group">
+                            <label for="item-from">From</label>
+                            <input type="text" id="item-from" placeholder="e.g., SIN">
+                        </div>
+                        <div class="form-group">
+                            <label for="item-to">To</label>
+                            <input type="text" id="item-to" placeholder="e.g., DPS">
+                        </div>
+                    </div>
+
+                    <!-- Hotel specific fields -->
+                    <div class="form-group hotel-field hidden" id="item-hotel-name-group">
+                        <label for="item-hotel-name">Hotel Name</label>
+                        <input type="text" id="item-hotel-name" placeholder="e.g., Hotel Ubud">
+                    </div>
+
+                    <div class="form-group hotel-field hidden" id="item-checkin-group">
+                        <label for="item-checkin">Check-in Time</label>
+                        <input type="time" id="item-checkin">
+                    </div>
+
+                    <div class="form-group hotel-field hidden" id="item-checkout-group">
+                        <label for="item-checkout">Check-out Time</label>
+                        <input type="time" id="item-checkout">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="add-item-cancel" class="btn-secondary">Cancel</button>
+                <button id="add-item-save" class="btn-primary">Add Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Item Modal -->
+    <div id="edit-item-modal" class="modal hidden">
+        <div class="modal-overlay" id="edit-item-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Item</h2>
+                <button class="modal-close" id="edit-item-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="edit-item-body">
+                <!-- Form will be populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button id="edit-item-cancel" class="btn-secondary">Cancel</button>
+                <button id="edit-item-save" class="btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="itinerary.js"></script>
+</body>
+
+</html>
